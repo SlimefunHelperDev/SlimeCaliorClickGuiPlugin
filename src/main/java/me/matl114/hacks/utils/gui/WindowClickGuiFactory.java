@@ -3,6 +3,7 @@ package me.matl114.hacks.utils.gui;
 import java.util.function.Supplier;
 import me.matl114.accessors.gui.ScreenAccess;
 import me.matl114.gui.interfaces.CustomElementFactory;
+import me.matl114.hacks.utils.clickgui.ClickGuiFactory;
 import me.matl114.hacks.modules.task.ClickGui;
 import me.matl114.hacks.modules.task.ClickGui.ClickGuiMetaData;
 import me.matl114.hacks.utils.config.GuiSetting;

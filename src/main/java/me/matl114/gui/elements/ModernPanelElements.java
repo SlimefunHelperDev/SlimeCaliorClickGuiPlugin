@@ -18,10 +18,10 @@ import me.matl114.gui.basic.RenderHandler;
 import me.matl114.gui.basic.TextAlign;
 import me.matl114.gui.basic.TextProvider;
 import me.matl114.gui.basic.TooltipHandler;
-import me.matl114.gui.complex.BoxElement;
-import me.matl114.hacks.utils.gui.CustomGuiConfig;
+import me.matl114.gui.elements.BoxElement;
 import me.matl114.hacks.utils.gui.ModernDraw;
 import me.matl114.hacks.utils.gui.ModernPalette;
+import me.matl114.hacks.utils.widgets.CustomGuiConfig;
 import me.matl114.versioned.api.VDrawContext;
 import net.minecraft.text.MutableText;
 import net.minecraft.text.Text;
@@ -117,25 +117,29 @@ public final class ModernPanelElements {
             TextProvider text,
             TooltipHandler tooltips,
             ButtonAction action,
-            BooleanSupplier active) {
+            BooleanSupplier active,
+            BooleanSupplier enabled) {
         ButtonAction effectiveAction = action == ButtonAction.EMPTY ? null : action;
-        return new RoundedButton(palette, text, effectiveAction, active).withTooltips(tooltips);
+        return new RoundedButton(palette, text, effectiveAction, active, enabled).withTooltips(tooltips);
     }
 
     private static final class RoundedButton extends BoxElement {
         private final Supplier<ModernPalette> palette;
         private final TextProvider text;
         private final BooleanSupplier active;
+        private final BooleanSupplier enabled;
 
         private RoundedButton(
                 Supplier<ModernPalette> palette,
                 TextProvider text,
                 ButtonAction action,
-                BooleanSupplier active) {
+                BooleanSupplier active,
+                BooleanSupplier enabled) {
             super(action);
             this.palette = palette;
             this.text = text;
             this.active = active;
+            this.enabled = enabled;
         }
 
         @Override
@@ -149,6 +153,7 @@ public final class ModernPanelElements {
                 boolean shouldHighlight) {
             ModernPalette colors = palette.get();
             boolean isActive = active.getAsBoolean();
+            boolean isEnabled = enabled.getAsBoolean();
             int width = element.getTextureWidth();
             int height = element.getTextureHeight();
             int background = isActive ? colors.accentSoft() : colors.surfaceDim();
@@ -156,7 +161,8 @@ public final class ModernPanelElements {
                 background = ModernDraw.mix(background, 0xFFFFFFFF, 0.12f);
             }
             ModernDraw.roundRect(context, 0, 0, width, height, height / 2.0f, background);
-            ModernDraw.roundRing(context, 0, 0, width, height, height / 2.0f, colors.hairline());
+            int frame = isEnabled ? colors.accent() : shouldHighlight ? -1 : colors.hairline();
+            ModernDraw.roundRing(context, 0, 0, width, height, height / 2.0f, frame);
             ModernDraw.text(
                     context,
                     text.getText(element),

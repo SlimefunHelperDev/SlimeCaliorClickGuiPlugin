@@ -1,5 +1,7 @@
 package me.matl114.hacks.utils.gui;
 
+import me.matl114.hacks.utils.widgets.GuiColorSamplier;
+
 /** Resolved colors used by the window-style ClickGui. */
 public record ModernPalette(
         int accent,

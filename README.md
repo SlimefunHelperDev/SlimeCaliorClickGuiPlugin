@@ -16,7 +16,7 @@
 - Java 21 或更高版本
 - Fabric Loader 0.18.4 或更高版本
 - 对应游戏版本的 Fabric API
-- SlimefunHelper 1.2.1.3 或更高版本
+- SlimefunHelper 1.2.2.1 或更高版本
 
 ## 致谢
 

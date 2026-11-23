@@ -111,8 +111,8 @@ public class WindowElementFactory implements ElementFactory {
             TooltipHandler handler,
             ButtonAction action,
             BooleanSupplier active,
-            BooleanSupplier ignoredEnable) {
-        return ModernPanelElements.button(this::palette, provider, handler, action, active);
+            BooleanSupplier enable) {
+        return ModernPanelElements.button(this::palette, provider, handler, action, active, enable);
     }
 
     @Override

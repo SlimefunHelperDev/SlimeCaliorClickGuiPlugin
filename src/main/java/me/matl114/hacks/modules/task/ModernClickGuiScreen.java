@@ -17,7 +17,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.function.BooleanSupplier;
-import java.util.function.Function;
+import java.util.function.BiFunction;
 import java.util.function.IntSupplier;
 import me.matl114.SlimefunHelper;
 import me.matl114.gui.FilterService;
@@ -36,7 +36,7 @@ import me.matl114.gui.basic.SubScreenWidget;
 import me.matl114.gui.basic.TextAlign;
 import me.matl114.gui.basic.TextProvider;
 import me.matl114.gui.basic.TooltipHandler;
-import me.matl114.gui.complex.BoxElement;
+import me.matl114.gui.elements.BoxElement;
 import me.matl114.gui.elements.TextFieldElement;
 import me.matl114.gui.elements.SelectBackgroundElement;
 import me.matl114.gui.interfaces.CustomElementFactory;
@@ -45,7 +45,6 @@ import me.matl114.hacks.api.ModuleGroup;
 import me.matl114.hacks.modules.HackModules;
 import me.matl114.hacks.utils.gui.ModernDraw;
 import me.matl114.hacks.utils.gui.ModernPalette;
-import me.matl114.hacks.utils.gui.ClassicClickGuiScreen;
 import me.matl114.hacks.utils.gui.WindowElementFactory;
 import me.matl114.managers.config.FlagRef;
 import me.matl114.plugins.MainPlugin;
@@ -56,7 +55,6 @@ import me.matl114.utils.config.Value;
 import me.matl114.utils.config.ValueAccessor;
 import me.matl114.versioned.api.VDrawContext;
 import net.minecraft.client.gui.DrawContext;
-import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.nbt.NbtOps;
 import net.minecraft.text.MutableText;
@@ -77,7 +75,7 @@ public class ModernClickGuiScreen extends GenericScreen {
     private final WindowState windowState;
     private final CustomElementFactory customFactory;
     private final WindowElementFactory factory;
-    private final Map<String, Function<Screen, DrawableWidget>> pages;
+    private final Map<String, BiFunction<Integer, Integer, DrawableWidget>> pages;
     private double categoryScroll;
     private double moduleScroll;
     private double settingsScroll;
@@ -101,7 +99,7 @@ public class ModernClickGuiScreen extends GenericScreen {
     public ModernClickGuiScreen(
             ClickGui clickGui,
             ClickGui.ClickGuiMetaData meta,
-            Map<String, Function<Screen, DrawableWidget>> pages,
+            Map<String, BiFunction<Integer, Integer, DrawableWidget>> pages,
             CustomElementFactory customFactory,
             WindowElementFactory factory) {
         super((Text) Text.empty(), 0, 0);
@@ -757,11 +755,9 @@ public class ModernClickGuiScreen extends GenericScreen {
         int viewW = contentW - 28 - 5;
         this.settingsPane = new ModernScrollPane(contentX + 14, top, viewW, this.wh - 32 - 4 - 6);
         this.settingsPane.setNestedScrollHandling(true);
-        Function<Screen, DrawableWidget> builder = this.pages.get(this.windowState.getWindowPage());
-        Screen pageViewport = new GenericScreen(Text.empty(), 0, 0);
-        pageViewport.width = viewW;
-        pageViewport.height = this.settingsPane.height() + 2 * ClassicClickGuiScreen.BUTTON_HEIGHT;
-        DrawableWidget drawableWidget = page = builder == null ? null : builder.apply(pageViewport);
+        BiFunction<Integer, Integer, DrawableWidget> builder = this.pages.get(this.windowState.getWindowPage());
+        DrawableWidget drawableWidget =
+                page = builder == null ? null : builder.apply(viewW, this.settingsPane.height());
         if (page instanceof ContentDelegateWidget<?> contentDelegate
                 && (contentDelegate.width() == 0 || contentDelegate.height() == 0)) {
             contentDelegate.width(viewW);

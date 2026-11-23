@@ -30,7 +30,7 @@ public final class CailorClickGuiPlugin implements SlimefunHelperPlugin {
 
     @Override
     public ModVersion getMinimumVersion() {
-        return ModVersion.parse("1.2.1.3");
+        return ModVersion.parse("1.2.2.1");
     }
 
     @Override

@@ -18,6 +18,6 @@
     "minecraft": ">=1.21.1 <=1.21.11",
     "java": ">=21",
     "fabric-api": "*",
-    "slimefunhelper": "*"
+    "slimefunhelper": ">=1.2.2.1"
   }
 }
