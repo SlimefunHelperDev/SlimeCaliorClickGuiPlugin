@@ -685,7 +685,7 @@ public class ModernClickGuiScreen extends GenericScreen {
         int viewW = this.paneW - 20 - 5;
         this.settingsPane = new ModernScrollPane(this.paneX + 10, top, viewW, this.wh - 44 - 6);
         DynamicListWidget list =
-                this.clickGui.createModuleSettingsList(module, this.meta, this.layoutFor(viewW, 150), false);
+                (DynamicListWidget) this.clickGui.createBaseModuleConfigurateScreen(module, this.meta);
         if (list.height() <= 0) {
             list.addDrawableChild((DrawableWidget) DisplayWidget.instance(0, 10, viewW, 20)
                     .setRenderHandler((el, ctx, mx, my, d, a, hl) -> ModernDraw.text(
