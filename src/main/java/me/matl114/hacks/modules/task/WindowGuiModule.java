@@ -51,7 +51,7 @@ public final class WindowGuiModule extends BaseModule {
     }
 
     @Override
-    public <W> void unregisterAll() {
+    public void unregisterAll() {
         if (clickGuiStyle != null) {
             ClickGuiStyles.unregister(clickGuiStyle);
             clickGuiStyle = null;
